@@ -1,0 +1,13 @@
+{
+  "name": "de88-dsp-audio-mobile",
+  "version": "1.0.0",
+  "description": "DE88 DSP Audio Mobile - Doddi Elektronik88",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}

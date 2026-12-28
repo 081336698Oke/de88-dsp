@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DE88 DSP Audio Mobile - Studio Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand-mark">
+        <div class="logo-box">DE88</div>
+        <div>
+          <h1>DSP Audio Mobile</h1>
+          <p class="subtitle">Doddi Elektronik88 &bull; WA 081217719882</p>
+        </div>
+      </div>
+      <button id="btnBypass" class="btn-chip active">DSP ON</button>
+    </header>
+
+    <section class="card">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2>Spectrum &amp; Level Meter</h2>
+        <div class="mode-switch" id="vizSwitch">
+          <button class="mode-btn active" data-viz="led">BAR LED</button>
+          <button class="mode-btn" data-viz="mirror">MIRROR</button>
+          <button class="mode-btn" data-viz="wave">WAVE</button>
+          <button class="mode-btn" data-viz="circle">CIRCLE</button>
+        </div>
+      </div>
+
+      <canvas id="visualizer" width="560" height="170"></canvas>
+
+      <div class="vu-rack">
+        <div class="vu-row">
+          <span class="vu-ch">DE88 L</span>
+          <div class="vu-track">
+            <div id="vuFillL" class="vu-fill"></div>
+            <div id="vuPeakL" class="vu-peak"></div>
+          </div>
+          <span id="vuDbL" class="vu-db">-&infin; dB</span>
+        </div>
+        <div class="vu-row">
+          <span class="vu-ch">DE88 R</span>
+          <div class="vu-track">
+            <div id="vuFillR" class="vu-fill"></div>
+            <div id="vuPeakR" class="vu-peak"></div>
+          </div>
+          <span id="vuDbR" class="vu-db">-&infin; dB</span>
+        </div>
+        <div class="vu-scale">
+          <span>-40</span><span>-24</span><span>-12</span><span>-6</span><span class="red">0 dB</span>
+        </div>
+      </div>
+
+      <div class="track-info">
+        <span id="trackName">Siap &mdash; Pilih lagu atau klik Tes Nada</span>
+        <span id="timeDisplay">00:00 / 00:00</span>
+      </div>
+      <input type="range" id="seekBar" min="0" max="100" value="0" />
+
+      <div class="player-controls">
+        <button id="btnPrev" class="btn-icon" title="Sebelumnya">&#9198;</button>
+        <button id="btnPlay" class="btn-primary">Play</button>
+        <button id="btnNext" class="btn-icon" title="Berikutnya">&#9197;</button>
+      </div>
+      <div class="player-sub">
+        <label class="btn-secondary">
+          + Pilih Lagu
+          <input type="file" id="audioFile" accept="audio/*" multiple hidden />
+        </label>
+        <button id="btnTestTone" class="btn-secondary" style="background:#152832;border-color:#00e5ff;color:#00e5ff;">Tes Nada</button>
+        <span id="playlistCount" class="playlist-count">0 lagu</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Preset Suara</h2>
+        <button id="btnSavePreset" class="btn-text">Simpan Custom</button>
+      </div>
+      <div class="preset-row">
+        <button class="preset-btn active" data-preset="flat">Flat</button>
+        <button class="preset-btn" data-preset="bass">Bass Boost</button>
+        <button class="preset-btn" data-preset="vocal">Vocal</button>
+        <button class="preset-btn" data-preset="horek">Horek</button>
+        <button class="preset-btn" data-preset="rock">Rock</button>
+        <button class="preset-btn" data-preset="custom">Custom</button>
+      </div>
+      <div class="io-row">
+        <button id="btnExport" class="btn-secondary">Export JSON</button>
+        <label class="btn-secondary">
+          Import JSON
+          <input type="file" id="importJson" accept="application/json" hidden />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Filter &amp; Stereo Routing</h2>
+        <button id="btnMono" class="btn-chip">MONO OFF</button>
+      </div>
+      <div class="grid-2">
+        <div class="slider-group">
+          <label>HPF Subsonic <span id="valHpf">20 Hz</span></label>
+          <input type="range" id="hpfFreq" min="20" max="120" step="2" value="20" />
+        </div>
+        <div class="slider-group">
+          <label>Pan L/R <span id="valPan">0.0</span></label>
+          <input type="range" id="panBalance" min="-1" max="1" step="0.1" value="0" />
+        </div>
+        <div class="slider-group">
+          <label>Bass 80Hz <span id="valBass">0 dB</span></label>
+          <input type="range" id="bassBoost" min="0" max="15" step="0.5" value="0" />
+        </div>
+        <div class="slider-group">
+          <label>Treble 10kHz <span id="valTreble">0 dB</span></label>
+          <input type="range" id="trebleBoost" min="-12" max="12" step="0.5" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Dynamics &amp; Limiter</h2>
+      </div>
+      <div class="grid-2">
+        <div class="slider-group">
+          <label>Preamp <span id="valPreamp">0 dB</span></label>
+          <input type="range" id="preamp" min="-12" max="12" step="0.5" value="0" />
+        </div>
+        <div class="slider-group">
+          <label>Makeup Gain <span id="valMakeup">0 dB</span></label>
+          <input type="range" id="makeupGain" min="0" max="12" step="0.5" value="0" />
+        </div>
+        <div class="slider-group">
+          <label>Threshold <span id="valThresh">-12 dB</span></label>
+          <input type="range" id="compThresh" min="-45" max="0" step="1" value="-12" />
+        </div>
+        <div class="slider-group">
+          <label>Ratio <span id="valRatio">4:1</span></label>
+          <input type="range" id="compRatio" min="1" max="20" step="0.5" value="4" />
+        </div>
+        <div class="slider-group">
+          <label>Attack <span id="valAttack">10 ms</span></label>
+          <input type="range" id="compAttack" min="1" max="100" step="1" value="10" />
+        </div>
+        <div class="slider-group">
+          <label>Release <span id="valRelease">180 ms</span></label>
+          <input type="range" id="compRelease" min="30" max="800" step="10" value="180" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>10-Band EQ</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="mode-switch">
+            <button id="btnEqVertical" class="mode-btn active">VERTIKAL</button>
+            <button id="btnEqKnob" class="mode-btn">KENOP</button>
+          </div>
+          <button id="btnResetEq" class="btn-text">Reset</button>
+        </div>
+      </div>
+      <div class="slider-group" style="margin-bottom:10px;">
+        <label>EQ Bandwidth (Q) <span id="valEqQ">1.4</span></label>
+        <input type="range" id="eqQ" min="0.5" max="4.5" step="0.1" value="1.4" />
+      </div>
+      <div id="eqContainer" class="eq-vertical-grid"></div>
+    </section>
+
+    <footer class="brand-footer">
+      <span><strong>DE88</strong> &bull; Doddi Elektronik88</span>
+      <a href="https://wa.me/6281217719882" target="_blank">WA: 081217719882</a>
+    </footer>
+  </div>
+
+  <audio id="audioEl"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
